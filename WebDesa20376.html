@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website Desa</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --warm-white: #FAF8F4;
+    --stone: #8C8478;
+    --stone-light: #C4BDB3;
+    --stone-dark: #5A534A;
+    --earth: #6B5B45;
+    --earth-light: #A08060;
+    --earth-dark: #4A3F32;
+    --sage: #7A8C6E;
+    --sage-light: #A8B89C;
+    --charcoal: #2E2A26;
+    --ink: #1A1714;
+    --border: #DDD8CF;
+    --shadow: rgba(30,26,20,0.10);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--warm-white);
+    color: var(--charcoal);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    position: fixed; top:0; left:0; width:100%; z-index:1000;
+    background: rgba(250,248,244,0.97);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(8px);
+  }
+  .nav-inner {
+    max-width: 1200px; margin:0 auto;
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 0 32px; height: 64px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; font-weight: 700;
+    color: var(--earth-dark);
+    display:flex; align-items:center; gap:10px;
+    text-decoration:none;
+  }
+  .nav-logo .logo-icon {
+    width:36px; height:36px;
+    background: var(--earth);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    color:#fff; font-size:1rem;
+  }
+  .nav-links { display:flex; gap:4px; list-style:none; }
+  .nav-links a {
+    text-decoration:none;
+    color: var(--stone-dark);
+    font-size:0.875rem; font-weight:500;
+    padding: 6px 14px; border-radius:6px;
+    transition: all .2s;
+    letter-spacing:.02em;
+  }
+  .nav-links a:hover, .nav-links a.active {
+    background: var(--earth); color:#fff;
+  }
+  .hamburger {
+    display:none; flex-direction:column; gap:5px; cursor:pointer; padding:4px;
+  }
+  .hamburger span { width:24px; height:2px; background:var(--earth-dark); border-radius:2px; transition:.3s; }
+  .mobile-menu {
+    display:none; flex-direction:column; gap:2px;
+    background:var(--warm-white); border-top:1px solid var(--border);
+    padding: 12px 16px;
+  }
+  .mobile-menu a {
+    text-decoration:none; color:var(--stone-dark);
+    font-size:.9rem; padding:8px 12px; border-radius:6px;
+    font-weight:500;
+  }
+  .mobile-menu a:hover { background:var(--cream); color:var(--earth); }
+
+  /* ===== HERO ===== */
+  #beranda {
+    min-height: 100vh;
+    display:flex; flex-direction:column; justify-content:center;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+                url('WhatsApp Image 2026-05-25 at 10.56.33.jpeg') center/cover no-repeat;
+    position:relative; overflow:hidden;
+    padding: 100px 32px 60px;
+  }
+  .hero-content { max-width:1200px; margin:0 auto; position:relative; z-index:2; }
+  .hero-tag {
+    display:inline-block;
+    background:rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.9);
+    font-size:.8rem; letter-spacing:.15em; text-transform:uppercase;
+    padding:4px 14px; border-radius:20px; margin-bottom:20px;
+    border:1px solid rgba(255,255,255,0.25);
+  }
+  .hero-title {
+    font-family:'Playfair Display',serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    color:#fff; font-weight:700; line-height:1.15;
+    margin-bottom:16px;
+  }
+  .hero-subtitle {
+    font-size:clamp(1rem,2vw,1.2rem);
+    color:rgba(255,255,255,0.78);
+    max-width:560px; margin-bottom:36px;
+  }
+  .hero-stats {
+    display:flex; gap:48px; flex-wrap:wrap;
+  }
+  .hero-stat { text-align:left; }
+  .hero-stat .number {
+    font-family:'Playfair Display',serif;
+    font-size:2rem; font-weight:700; color:#fff;
+  }
+  .hero-stat .label { font-size:.82rem; color:rgba(255,255,255,0.65); letter-spacing:.05em; text-transform:uppercase; }
+  .hero-scroll {
+    position:absolute; bottom:32px; left:50%; transform:translateX(-50%);
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+    color:rgba(255,255,255,0.5); font-size:.75rem; letter-spacing:.1em; text-transform:uppercase;
+    animation: bounce 2s infinite;
+  }
+  .hero-scroll::after { content:'↓'; font-size:1.2rem; }
+  @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+
+  /* ===== SECTIONS ===== */
+  section { padding: 80px 32px; }
+  .section-inner { max-width:1200px; margin:0 auto; }
+  .section-label {
+    font-size:.78rem; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--earth); font-weight:600; margin-bottom:8px;
+  }
+  .section-title {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(1.8rem,4vw,2.8rem);
+    font-weight:700; color:var(--ink);
+    margin-bottom:16px; line-height:1.2;
+  }
+  .section-desc {
+    color:var(--stone); max-width:600px; font-size:1rem;
+    margin-bottom:48px;
+  }
+  .divider {
+    width:48px; height:3px; background:var(--earth);
+    border-radius:2px; margin-bottom:48px;
+  }
+
+  /* ===== PROFIL DESA ===== */
+  #profil { background:var(--warm-white); }
+  .profil-grid {
+    display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:start;
+  }
+  .tab-nav {
+    display:flex; gap:0; border-bottom:2px solid var(--border); margin-bottom:28px;
+  }
+  .tab-btn {
+    padding:10px 20px; border:none; background:none; cursor:pointer;
+    font-family:'Source Sans 3',sans-serif; font-size:.9rem; font-weight:500;
+    color:var(--stone); border-bottom:2px solid transparent; margin-bottom:-2px;
+    transition:.2s;
+  }
+  .tab-btn.active { color:var(--earth); border-bottom-color:var(--earth); }
+  .tab-content { display:none; }
+  .tab-content.active { display:block; }
+  .tab-content p {
+    color:var(--stone-dark); line-height:1.8;
+    font-size:.97rem; margin-bottom:12px;
+  }
+  .visi-box {
+    background:var(--cream); border-left:3px solid var(--earth);
+    padding:16px 20px; border-radius:0 8px 8px 0; margin-bottom:16px;
+  }
+  .visi-box strong { color:var(--earth-dark); display:block; margin-bottom:4px; font-size:.82rem; letter-spacing:.1em; text-transform:uppercase; }
+  .misi-list { list-style:none; }
+  .misi-list li {
+    padding:8px 0 8px 24px; position:relative;
+    border-bottom:1px solid var(--border); color:var(--stone-dark); font-size:.95rem;
+  }
+  .misi-list li::before { content:'◆'; position:absolute; left:0; color:var(--earth); font-size:.6rem; top:12px; }
+  .map-placeholder {
+    background:var(--cream); border:2px dashed var(--border);
+    border-radius:12px; height:320px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    color:var(--stone); gap:12px;
+  }
+  .map-placeholder .map-icon { font-size:3rem; }
+  .map-placeholder p { font-size:.9rem; text-align:center; max-width:200px; }
+  .info-grid {
+    display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:24px;
+  }
+  .info-card {
+    background:var(--cream); border-radius:10px; padding:16px 20px;
+    border:1px solid var(--border);
+  }
+  .info-card .ic-label { font-size:.75rem; text-transform:uppercase; letter-spacing:.1em; color:var(--stone); margin-bottom:4px; }
+  .info-card .ic-value { font-size:1rem; font-weight:600; color:var(--earth-dark); }
+
+  /* ===== STRUKTUR ===== */
+  #struktur { background:var(--cream); }
+  .org-tree { display:flex; flex-direction:column; align-items:center; gap:0; }
+  .org-level { display:flex; justify-content:center; gap:24px; flex-wrap:wrap; position:relative; margin-bottom:0; }
+  .org-level + .org-level { margin-top:32px; }
+  .org-connector-wrap { display:flex; justify-content:center; }
+  .org-connector { width:2px; height:32px; background:var(--border); }
+  .org-card {
+    background:#fff; border:1px solid var(--border);
+    border-radius:12px; padding:16px 24px; text-align:center;
+    min-width:160px; max-width:180px;
+    box-shadow: 0 2px 8px var(--shadow);
+    transition:.2s;
+  }
+  .org-card:hover { border-color:var(--earth-light); transform:translateY(-2px); }
+  .org-card.head { border-top:3px solid var(--earth); }
+  .org-card.head2 { border-top:3px solid var(--sage); }
+  .org-card .org-photo {
+    width:56px; height:56px; border-radius:50%; background:var(--cream);
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.5rem; margin:0 auto 10px; border:2px solid var(--border);
+  }
+  .org-card .org-name { font-weight:600; font-size:.9rem; color:var(--ink); line-height:1.3; }
+  .org-card .org-role { font-size:.78rem; color:var(--stone); margin-top:3px; }
+  .h-line {
+    display:flex; align-items:center; justify-content:center;
+    position:relative; margin-bottom:32px;
+  }
+  .h-line::before {
+    content:''; position:absolute; top:50%;
+    left:calc(50% - var(--span, 100px)); right:calc(50% - var(--span, 100px));
+    height:1px; background:var(--border);
+  }
+
+  /* ===== STATISTIK ===== */
+  #statistik { background:var(--warm-white); }
+  .stat-tabs { display:flex; gap:8px; margin-bottom:36px; flex-wrap:wrap; }
+  .stat-tab {
+    padding:8px 20px; border-radius:24px; border:1px solid var(--border);
+    background:none; cursor:pointer; font-family:'Source Sans 3',sans-serif;
+    font-size:.875rem; font-weight:500; color:var(--stone-dark);
+    transition:.2s;
+  }
+  .stat-tab.active { background:var(--earth); color:#fff; border-color:var(--earth); }
+  .stat-panel { display:none; }
+  .stat-panel.active { display:block; }
+  .chart-container { display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:start; }
+  .bar-chart { }
+  .bar-chart .chart-title { font-weight:600; font-size:1rem; color:var(--ink); margin-bottom:20px; }
+  .bar-row { margin-bottom:14px; }
+  .bar-label { display:flex; justify-content:space-between; font-size:.85rem; color:var(--stone-dark); margin-bottom:5px; }
+  .bar-track { height:10px; background:var(--cream); border-radius:5px; overflow:hidden; }
+  .bar-fill { height:100%; border-radius:5px; background:var(--earth); transition:width 1s ease; }
+  .bar-fill.sage { background:var(--sage); }
+  .pie-wrapper { display:flex; flex-direction:column; align-items:center; gap:20px; }
+  .pie-svg { width:200px; height:200px; }
+  .pie-legend { width:100%; }
+  .legend-item { display:flex; align-items:center; gap:10px; font-size:.85rem; padding:4px 0; color:var(--stone-dark); }
+  .legend-dot { width:12px; height:12px; border-radius:3px; flex-shrink:0; }
+  .stat-summary {
+    background:var(--cream); border-radius:14px; padding:24px 28px;
+    margin-top:32px; display:grid; grid-template-columns:repeat(4,1fr); gap:16px;
+    border:1px solid var(--border);
+  }
+  .sum-item { text-align:center; }
+  .sum-item .sum-val { font-family:'Playfair Display',serif; font-size:1.8rem; font-weight:700; color:var(--earth); }
+  .sum-item .sum-label { font-size:.78rem; color:var(--stone); text-transform:uppercase; letter-spacing:.08em; margin-top:2px; }
+
+  /* ===== UMKM ===== */
+  #umkm { background:var(--cream); }
+  .umkm-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .umkm-card {
+    background:#fff; border-radius:14px; overflow:hidden;
+    border:1px solid var(--border); transition:.25s;
+    box-shadow:0 2px 10px var(--shadow);
+  }
+  .umkm-card:hover { transform:translateY(-4px); box-shadow:0 8px 24px var(--shadow); }
+  .umkm-img {
+    height:160px; background:var(--cream);
+    display:flex; align-items:center; justify-content:center;
+    font-size:3rem; border-bottom:1px solid var(--border);
+  }
+  .umkm-body { padding:18px 20px; }
+  .umkm-tag {
+    display:inline-block; font-size:.72rem; font-weight:600;
+    text-transform:uppercase; letter-spacing:.1em;
+    padding:2px 10px; border-radius:12px;
+    background:var(--cream); color:var(--earth); border:1px solid var(--earth-light);
+    margin-bottom:10px;
+  }
+  .umkm-name { font-weight:700; font-size:1rem; color:var(--ink); margin-bottom:6px; }
+  .umkm-desc { font-size:.87rem; color:var(--stone); line-height:1.6; margin-bottom:12px; }
+  .umkm-contact { font-size:.82rem; color:var(--earth-dark); font-weight:500; }
+  .umkm-add-btn {
+    display:flex; align-items:center; justify-content:center;
+    background:none; border:2px dashed var(--border);
+    border-radius:14px; padding:40px; cursor:pointer;
+    color:var(--stone); font-size:.9rem; gap:8px;
+    transition:.2s; width:100%;
+    font-family:'Source Sans 3',sans-serif;
+  }
+  .umkm-add-btn:hover { border-color:var(--earth); color:var(--earth); }
+
+  /* ===== GALERI ===== */
+  #galeri { background:var(--warm-white); }
+  .gallery-filter { display:flex; gap:8px; margin-bottom:28px; flex-wrap:wrap; }
+  .gal-btn {
+    padding:6px 18px; border-radius:20px; border:1px solid var(--border);
+    background:none; cursor:pointer; font-size:.85rem; font-weight:500;
+    color:var(--stone-dark); font-family:'Source Sans 3',sans-serif; transition:.2s;
+  }
+  .gal-btn.active { background:var(--earth); color:#fff; border-color:var(--earth); }
+  .gallery-grid {
+    display:grid; grid-template-columns:repeat(4,1fr); gap:16px;
+  }
+  .gal-item {
+    border-radius:10px; overflow:hidden; aspect-ratio:1;
+    background:var(--cream); border:1px solid var(--border);
+    display:flex; align-items:center; justify-content:center;
+    font-size:2rem; cursor:pointer; transition:.25s; position:relative;
+  }
+  .gal-item:hover { transform:scale(1.02); box-shadow:0 8px 20px var(--shadow); }
+  .gal-item:first-child { grid-column:span 2; grid-row:span 2; font-size:3rem; }
+  .gal-overlay {
+    position:absolute; inset:0; background:rgba(30,20,10,0.5);
+    opacity:0; transition:.2s; display:flex; align-items:flex-end; padding:12px;
+  }
+  .gal-item:hover .gal-overlay { opacity:1; }
+  .gal-overlay span { color:#fff; font-size:.82rem; font-family:'Source Sans 3',sans-serif; }
+  .gallery-add {
+    margin-top:20px; text-align:center;
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    color:var(--stone); font-size:.9rem;
+  }
+
+  /* ===== KONTAK ===== */
+  #kontak { background:var(--cream); }
+  .kontak-grid { display:grid; grid-template-columns:1fr 1.4fr; gap:48px; align-items:start; }
+  .contact-info-list { display:flex; flex-direction:column; gap:20px; }
+  .contact-info-item { display:flex; gap:14px; align-items:flex-start; }
+  .ci-icon {
+    width:44px; height:44px; border-radius:10px;
+    background:var(--earth); color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.1rem; flex-shrink:0;
+  }
+  .ci-text .ci-label { font-size:.78rem; text-transform:uppercase; letter-spacing:.1em; color:var(--stone); margin-bottom:2px; }
+  .ci-text .ci-value { font-size:.95rem; font-weight:500; color:var(--ink); }
+  .contact-form { background:#fff; border-radius:16px; padding:32px; border:1px solid var(--border); }
+  .form-tabs { display:flex; gap:0; border-bottom:2px solid var(--border); margin-bottom:24px; }
+  .form-tab {
+    padding:9px 22px; border:none; background:none; cursor:pointer;
+    font-family:'Source Sans 3',sans-serif; font-size:.9rem; font-weight:500;
+    color:var(--stone); border-bottom:2px solid transparent; margin-bottom:-2px; transition:.2s;
+  }
+  .form-tab.active { color:var(--earth); border-bottom-color:var(--earth); }
+  .form-panel { display:none; }
+  .form-panel.active { display:block; }
+  .form-group { margin-bottom:18px; }
+  .form-group label {
+    display:block; font-size:.82rem; font-weight:600;
+    color:var(--stone-dark); margin-bottom:6px; text-transform:uppercase; letter-spacing:.06em;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width:100%; padding:10px 14px;
+    border:1.5px solid var(--border); border-radius:8px;
+    font-family:'Source Sans 3',sans-serif; font-size:.95rem;
+    color:var(--ink); background:var(--warm-white);
+    outline:none; transition:.2s;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color:var(--earth); background:#fff; }
+  .form-group textarea { resize:vertical; min-height:100px; }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .btn-submit {
+    width:100%; padding:12px; border:none; border-radius:8px;
+    background:var(--earth); color:#fff;
+    font-family:'Source Sans 3',sans-serif; font-size:1rem; font-weight:600;
+    cursor:pointer; transition:.2s; letter-spacing:.02em;
+  }
+  .btn-submit:hover { background:var(--earth-dark); }
+  .form-success {
+    display:none; background:#f0f7ed; border:1px solid var(--sage-light);
+    border-radius:8px; padding:14px 18px; color:var(--sage);
+    font-size:.9rem; margin-top:12px; text-align:center;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background:var(--earth-dark); color:rgba(255,255,255,0.75);
+    padding:40px 32px 24px;
+  }
+  .footer-inner { max-width:1200px; margin:0 auto; }
+  .footer-top { display:grid; grid-template-columns:2fr 1fr 1fr; gap:40px; margin-bottom:32px; }
+  .footer-brand { }
+  .footer-logo { font-family:'Playfair Display',serif; font-size:1.2rem; color:#fff; font-weight:700; margin-bottom:10px; }
+  .footer-tagline { font-size:.875rem; color:rgba(255,255,255,0.5); line-height:1.7; }
+  .footer-col h4 { color:#fff; font-size:.85rem; font-weight:600; margin-bottom:14px; text-transform:uppercase; letter-spacing:.1em; }
+  .footer-col ul { list-style:none; display:flex; flex-direction:column; gap:6px; }
+  .footer-col ul a { color:rgba(255,255,255,0.55); font-size:.875rem; text-decoration:none; transition:.2s; }
+  .footer-col ul a:hover { color:#fff; }
+  .footer-bottom {
+    border-top:1px solid rgba(255,255,255,0.12); padding-top:20px;
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;
+  }
+  .footer-bottom p { font-size:.82rem; color:rgba(255,255,255,0.4); }
+
+  /* ===== SCROLL TO TOP ===== */
+  #scrollTop {
+    position:fixed; bottom:24px; right:24px;
+    width:44px; height:44px; border-radius:50%;
+    background:var(--earth); color:#fff; border:none; cursor:pointer;
+    font-size:1.2rem; display:none; align-items:center; justify-content:center;
+    box-shadow:0 4px 14px rgba(0,0,0,0.2); transition:.2s; z-index:999;
+  }
+  #scrollTop:hover { background:var(--earth-dark); }
+  #scrollTop.show { display:flex; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:900px) {
+    .profil-grid { grid-template-columns:1fr; }
+    .chart-container { grid-template-columns:1fr; }
+    .umkm-grid { grid-template-columns:1fr 1fr; }
+    .kontak-grid { grid-template-columns:1fr; }
+    .gallery-grid { grid-template-columns:repeat(2,1fr); }
+    .gal-item:first-child { grid-column:span 2; }
+    .stat-summary { grid-template-columns:1fr 1fr; }
+    .footer-top { grid-template-columns:1fr; gap:24px; }
+  }
+  @media (max-width:640px) {
+    .nav-links { display:none; }
+    .hamburger { display:flex; }
+    section { padding:60px 20px; }
+    #beranda { padding:100px 20px 60px; }
+    .hero-stats { gap:28px; }
+    .umkm-grid { grid-template-columns:1fr; }
+    .gallery-grid { grid-template-columns:repeat(2,1fr); }
+    .form-row { grid-template-columns:1fr; }
+    .info-grid { grid-template-columns:1fr; }
+    .stat-summary { grid-template-columns:1fr 1fr; }
+    .org-level { gap:12px; }
+    .org-card { min-width:130px; }
+  }
+
+  /* Animate on scroll */
+  .fade-in { opacity:0; transform:translateY(20px); transition:opacity .6s ease, transform .6s ease; }
+  .fade-in.visible { opacity:1; transform:translateY(0); }
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#beranda" class="nav-logo">
+      <div class="logo-icon">
+        <img src="download-removebg-preview.png" alt="Logo Karangtengah" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">
+      </div>
+      <span>Desa <span id="nav-Karangtengah">Karangtengah</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#beranda" class="active">Beranda</a></li>
+      <li><a href="#profil">Profil Desa</a></li>
+      <li><a href="#struktur">Struktur</a></li>
+      <li><a href="#statistik">Statistik</a></li>
+      <li><a href="#umkm">UMKM</a></li>
+      <li><a href="#galeri">Galeri</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ul>
+    <div class="hamburger" onclick="toggleMenu()" id="ham">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#beranda" onclick="toggleMenu()">Beranda</a>
+    <a href="#profil" onclick="toggleMenu()">Profil Desa</a>
+    <a href="#struktur" onclick="toggleMenu()">Struktur</a>
+    <a href="#statistik" onclick="toggleMenu()">Statistik</a>
+    <a href="#umkm" onclick="toggleMenu()">UMKM</a>
+    <a href="#galeri" onclick="toggleMenu()">Galeri</a>
+    <a href="#kontak" onclick="toggleMenu()">Kontak</a>
+  </div>
+</nav>
+
+<!-- BERANDA / HERO -->
+<section id="beranda">
+  <div class="hero-content">
+    <div class="hero-tag">Pemerintah Desa</div>
+    <h1 class="hero-title">Selamat Datang di<br>Desa <span id="hero-Karangtengah">Karangtengah</span></h1>
+    <p class="hero-subtitle" id="hero-Kecamatan Banjarnegara, Kabupaten Banjarnegara.">Kecamatan Banjarnegara Kabupaten Banjarnegara.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="number" id="stat-penduduk">2,027</div>
+        <div class="label">Total Penduduk</div>
+      </div>
+      <div class="hero-stat">
+        <div class="number" id="stat-kk">580</div>
+        <div class="label">Kepala Keluarga</div>
+      </div>
+      <div class="hero-stat">
+        <div class="number" id="stat-06/03">06/03</div>
+        <div class="label">RT / RW</div>
+      </div>
+      <div class="hero-stat">
+        <div class="number" id="stat-luas">1,69km²</div>
+        <div class="label">Luas Wilayah</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">Gulir</div>
+</section>
+
+<!-- PROFIL DESA -->
+<section id="profil">
+  <div class="section-inner fade-in">
+    <div class="section-label">Tentang Kami</div>
+    <h2 class="section-title">Profil Desa</h2>
+    <div class="divider"></div>
+
+    <div class="profil-grid">
+      <!-- Kiri: Tab konten -->
+      <div>
+        <div class="tab-nav">
+          <button class="tab-btn active" onclick="switchTab('profil','tentang',this)">Tentang</button>
+          <button class="tab-btn" onclick="switchTab('profil','sejarah',this)">Sejarah</button>
+          <button class="tab-btn" onclick="switchTab('profil','visi',this)">Visi & Misi</button>
+        </div>
+        <div id="profil-tentang" class="tab-content active">
+          <p id="profil-tentang-text">Kelurahan Karangtengah merupakan salah satu dari 9 kelurahan yang berada di 
+    Kecamatan Banjarnegara, Kabupaten Banjarnegara, Provinsi Jawa Tengah, dengan 
+    kode pos 53416. Secara geografis, Karangtengah terletak di pusat Kecamatan 
+    Banjarnegara yang menjadi titik strategis pemerintahan dan perekonomian 
+    Kabupaten Banjarnegara. Wilayah ini berada di kawasan beriklim tropis dengan 
+    suasana permukiman yang tertib dan harmonis. Letaknya yang berada di pusat 
+    kecamatan menjadikan Karangtengah mudah diakses dan terhubung dengan berbagai 
+    fasilitas publik seperti kantor pemerintahan, sekolah, fasilitas kesehatan, 
+    serta pusat perdagangan. Sebagai kelurahan di jantung Kabupaten Banjarnegara, 
+    Karangtengah memiliki peran penting sebagai pusat aktivitas sosial, ekonomi, 
+    dan budaya masyarakat setempat, dengan semangat gotong royong dan 
+    kekeluargaan yang kuat.
+          </p>
+          <div class="info-grid">
+            <div class="info-card"><div class="ic-label">Kecamatan</div><div class="ic-value" id="kecamatan">Banjarnegara</div></div>
+            <div class="info-card"><div class="ic-label">Kabupaten</div><div class="ic-value" id="kabupaten">Banjarnegara</div></div>
+            <div class="info-card"><div class="ic-label">Provinsi</div><div class="ic-value" id="provinsi">Jawa Tengah</div></div>
+            <div class="info-card"><div class="ic-label">Kode Pos</div><div class="ic-value" id="kodepos">53416</div></div>
+          </div>
+        </div>
+        <div id="profil-sejarah" class="tab-content">
+          <p id="profil-sejarah-text">
+            Kelurahan Karangtengah memiliki sejarah yang erat kaitannya dengan perkembangan Kabupaten Banjarnegara. Nama Karangtengah berasal dari dua kata dalam bahasa Jawa, yaitu Karang yang berarti tempat atau lahan, dan Tengah yang berarti tengah atau pusat. Secara harfiah, Karangtengah bermakna lahan yang berada di tengah, yang menggambarkan posisi wilayah ini yang memang terletak di bagian tengah atau pusat dari Kecamatan Banjarnegara. Wilayah ini telah dihuni sejak zaman kolonial Belanda, seiring dengan berkembangnya Banjarnegara sebagai pusat pemerintahan. Setelah kemerdekaan Indonesia, Karangtengah berkembang menjadi salah satu kelurahan yang menjadi pusat permukiman dan aktivitas warga di jantung Kecamatan Banjarnegara. Statusnya sebagai kelurahan — bukan desa — mencerminkan bahwa wilayah ini merupakan bagian dari kawasan perkotaan yang lebih maju secara administratif.
+          </p>
+        </div>
+        <div id="profil-visi" class="tab-content">
+          <div class="visi-box">
+            <strong>Visi</strong>
+            <span id="profil-visi-text">"Mewujudkan Banjarnegara yang Maju dan Sejahtera "</span>
+          </div>
+          <div class="visi-box">
+            <strong>Misi</strong>
+            <ul class="misi-list" id="misi-list">
+              <li>1. Meningkatkan Infrastruktur dan Pelayanan Publik</li>
+              <li>2. Mendorong Pertumbuhan Ekonomi Lokal</li>
+              <li>3. Meningkatkan Kualitas dan Akses Pendidikan, Kesehatan, dan Kesejahteraan</li>
+              <li>4. Mewujudkan Pembangunan Berkelanjutan dan Ramah Lingkungan</li>
+              <li>5. Mewujudkan Pemerintahan yang Baik dan Transparan</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3951.444!2d109.6798131!3d-7.4076888!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7aa948af060ff3%3A0x1dbd9e7ed8bb19aa!2sKelurahan%20Karangtengah!5e0!3m2!1sid!2sid!4v1715000000000!5m2!1sid!2sid"
+          width="100%" 
+          height="320" 
+          style="border:0;border-radius:12px;" 
+          allowfullscreen
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRUKTUR ORGANISASI -->
+<section id="struktur">
+  <div class="section-inner fade-in">
+    <div class="section-label">Pemerintahan</div>
+    <h2 class="section-title">Struktur Organisasi</h2>
+    <div class="divider"></div>
+
+    <div class="org-tree">
+      <!-- Level 1: Kepala Desa -->
+      <div class="org-level">
+        <div class="org-card head">
+          <div class="org-photo">👤</div>
+          <div class="org-name" id="org-kades">Karyoko</div>
+          <div class="org-role">Kepala Desa</div>
+        </div>
+      </div>
+      <div class="org-connector-wrap"><div class="org-connector"></div></div>
+
+      <!-- Level 2: Sekretaris -->
+      <div class="org-level">
+        <div class="org-card">
+          <div class="org-photo">👤</div>
+          <div class="org-name" id="org-sekkel">Anton Prasetyo</div>
+          <div class="org-role">Sekretaris Desa</div>
+        </div>
+      </div>
+      <div class="org-connector-wrap"><div class="org-connector"></div></div>
+
+      <!-- Level 3: Kepala Urusan & Kepala Seksi -->
+      <div class="org-level">
+        <div class="org-card head2">
+          <div class="org-photo">👤</div>
+          <div class="org-name" id="org-kaur1">Sukowati</div>
+          <div class="org-role">Kaur Keuangan</div>
+        </div>
+        <div class="org-card head2">
+          <div class="org-photo">👤</div>
+          <div class="org-name" id="org-kaur2">Endang Umi Rohyati</div>
+          <div class="org-role">Kaur Perencanaan</div>
+        </div>
+        <div class="org-card head2">
+          <div class="org-photo">👤</div>
+          <div class="org-name" id="org-kasi1">Endang Umi Rohyati</div>
+          <div class="org-role">Kasi Pemerintahan</div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATISTIK PENDUDUK -->
+<section id="statistik">
+  <div class="section-inner fade-in">
+    <div class="section-label">Data Kependudukan</div>
+    <h2 class="section-title">Statistik Penduduk</h2>
+    <div class="divider"></div>
+
+    <div class="stat-tabs">
+      <button class="stat-tab active" onclick="switchStatTab('usia',this)">Usia</button>
+      <button class="stat-tab" onclick="switchStatTab('pendidikan',this)">Pendidikan</button>
+      <button class="stat-tab" onclick="switchStatTab('pekerjaan',this)">Pekerjaan</button>
+    </div>
+
+    <!-- Usia -->
+    <div class="stat-panel active" id="stat-usia">
+      <div class="chart-container">
+        <div class="bar-chart">
+          <div class="chart-title">Distribusi Usia Penduduk</div>
+          <div class="bar-row"><div class="bar-label"><span>0–14 tahun (Anak-anak dan Remaja)</span><span id="usia-0-14-pct">0%</span></div><div class="bar-track"><div class="bar-fill" id="usia-0-14-bar" style="width:0%"></div></div></div>
+          <div class="bar-row"><div class="bar-label"><span>15–64 tahun (Produktif)</span><span id="usia-15-24-pct">0%</span></div><div class="bar-track"><div class="bar-fill" id="usia-15-24-bar" style="width:0%"></div></div></div>
+          <div class="bar-row"><div class="bar-label"><span>65+ tahun (Lansia)</span><span id="usia-60-pct">0%</span></div><div class="bar-track"><div class="bar-fill sage" id="usia-60-bar" style="width:0%"></div></div></div>
+        </div>
+        <div class="pie-wrapper">
+          <svg class="pie-svg" viewBox="0 0 200 200" id="gender-pie">
+            <circle cx="100" cy="100" r="70" fill="#E8E4DC"/>
+            <text x="100" y="95" text-anchor="middle" font-size="13" fill="#5A534A" font-family="Source Sans 3">Laki-laki</text>
+            <text x="100" y="112" text-anchor="middle" font-size="16" fill="#6B5B45" font-weight="700" font-family="Playfair Display" id="gender-laki-pct">0%</text>
+            <text x="100" y="128" text-anchor="middle" font-size="11" fill="#8C8478" font-family="Source Sans 3" id="gender-perempuan-lbl">Perempuan: 0%</text>
+          </svg>
+          <div class="pie-legend">
+            <div class="legend-item"><div class="legend-dot" style="background:var(--earth)"></div><span>Laki-laki: <strong id="lk-count">1.034 jiwa</strong></span></div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--sage)"></div><span>Perempuan: <strong id="pr-count">993 jiwa</strong></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pendidikan -->
+    <div class="stat-panel" id="stat-pendidikan">
+      <div class="chart-container">
+        <div class="bar-chart">
+          <div class="chart-title">Tingkat Pendidikan Penduduk</div>
+          <div class="bar-row"><div class="bar-label"><span>SD / Tidak Tamat</span><span id="pend-sd-pct">0%</span></div><div class="bar-track"><div class="bar-fill" id="pend-sd-bar" style="width:0%"></div></div></div>
+          <div class="bar-row"><div class="bar-label"><span>SMP &amp; SMK</span><span id="pend-smp-pct">0%</span></div><div class="bar-track"><div class="bar-fill" id="pend-smp-bar" style="width:0%"></div></div></div>
+          <div class="bar-row"><div class="bar-label"><span>Sarjana</span><span id="pend-d3-pct">0%</span></div><div class="bar-track"><div class="bar-fill sage" id="pend-d3-bar" style="width:0%"></div></div></div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:center;background:var(--cream);border-radius:12px;padding:32px;border:1px solid var(--border);">
+          <div style="text-align:center;">
+            <div style="font-size:3rem;margin-bottom:12px;">🎓</div>
+            <div style="font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--earth)" id="pend-melek">0%</div>
+            <div style="font-size:.85rem;color:var(--stone)">Tingkat Melek Huruf</div>
+            <div style="margin-top:16px;font-size:.85rem;color:var(--stone-dark)" id="pend-angka-sekolah">Angka Partisipasi Sekolah: 0%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pekerjaan -->
+    <div class="stat-panel" id="stat-pekerjaan">
+      <div class="chart-container">
+        <div class="bar-chart">
+          <div class="chart-title">Mata Pencaharian Penduduk</div>
+          <div class="bar-row"><div class="bar-label"><span>Petani / Buruh Tani</span><span id="kerja-tani-pct">0%</span></div><div class="bar-track"><div class="bar-fill" id="kerja-tani-bar" style="width:0%"></div></div></div>
+          <div class="bar-row"><div class="bar-label"><span>Wiraswasta / UMKM</span><span id="kerja-wira-pct">0%</span></div><div class="bar-track"><div class="bar-fill" id="kerja-wira-bar" style="width:0%"></div></div></div>
+          <div class="bar-row"><div class="bar-label"><span>PNS / TNI / Polri</span><span id="kerja-pns-pct">0%</span></div><div class="bar-track"><div class="bar-fill sage" id="kerja-pns-bar" style="width:0%"></div></div></div>
+          <div class="bar-row"><div class="bar-label"><span>Karyawan Swasta</span><span id="kerja-swasta-pct">0%</span></div><div class="bar-track"><div class="bar-fill" id="kerja-swasta-bar" style="width:0%"></div></div></div>
+          <div class="bar-row"><div class="bar-label"><span>Pelajar / Mahasiswa</span><span id="kerja-pelajar-pct">0%</span></div><div class="bar-track"><div class="bar-fill sage" id="kerja-pelajar-bar" style="width:0%"></div></div></div>
+          <div class="bar-row"><div class="bar-label"><span>Tidak Bekerja / Lainnya</span><span id="kerja-lain-pct">0%</span></div><div class="bar-track"><div class="bar-fill sage" id="kerja-lain-bar" style="width:0%"></div></div></div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:center;background:var(--cream);border-radius:12px;padding:32px;border:1px solid var(--border);">
+          <div style="text-align:center;">
+            <div style="font-size:3rem;margin-bottom:12px;">💼</div>
+            <div style="font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--earth)" id="kerja-aktif">0%</div>
+            <div style="font-size:.85rem;color:var(--stone)">Tingkat Partisipasi Kerja</div>
+            <div style="margin-top:16px;font-size:.85rem;color:var(--stone-dark)" id="kerja-angka">Angka Pengangguran: 0%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ringkasan -->
+    <div class="stat-summary">
+      <div class="sum-item"><div class="sum-val" id="sum-total">2.027</div><div class="sum-label">Total Jiwa</div></div>
+      <div class="sum-item"><div class="sum-val" id="sum-lk">1.034</div><div class="sum-label">Laki-laki</div></div>
+      <div class="sum-item"><div class="sum-val" id="sum-pr">993</div><div class="sum-label">Perempuan</div></div>
+      <div class="sum-item"><div class="sum-val" id="sum-kk2">580</div><div class="sum-label">Kepala Keluarga</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- UMKM -->
+<section id="umkm">
+  <div class="section-inner fade-in">
+    <div class="section-label">Potensi Ekonomi</div>
+    <h2 class="section-title">Informasi UMKM</h2>
+    <div class="divider"></div>
+
+    <div class="umkm-grid" id="umkm-grid">
+  <!-- Card 1 -->
+  <div class="umkm-card">
+    <div class="umkm-img">
+      <img src="hj.png" alt="Kuliner Gang Hj. Fatimah" style="width:100%;height:100%;object-fit:cover;">
+    </div>
+    <div class="umkm-body">
+      <span class="umkm-tag">Kuliner</span>
+      <div class="umkm-name">Kuliner Gang Hj. Fatimah</div>
+      <div class="umkm-desc">Ada satu gang di Karangtengah namanya gang Hj. Fatimah, di situ kita bisa menemukan banyak sekali makanan, gang tersebut diresmikan menjadi gang kuliner pada tahun 2025</div>
+      <div class="umkm-contact">Instagram: @kulinergangfatimah</div>
+    </div>
+  </div>
+  <!-- Card 2 -->
+  <div class="umkm-card">
+    <div class="umkm-img">
+      <img src="ciken.png" alt="Chiken Teras" style="width:100%;height:100%;object-fit:cover;">
+    </div>
+    <div class="umkm-body">
+      <span class="umkm-tag">Kuliner</span>
+      <div class="umkm-name">Chiken Teras</div>
+      <div class="umkm-desc">Tempat makan ayam yang sangat enak, dan tempatnya yang nyaman</div>
+      <div class="umkm-contact">Instagram: @chikenteras</div>
+    </div>
+  </div>
+  <!-- Card 3 -->
+  <div class="umkm-card">
+    <div class="umkm-img">
+      <img src="g.png" alt="Geprek Si Jawir" style="width:100%;height:100%;object-fit:cover;">
+    </div>
+    <div class="umkm-body">
+      <span class="umkm-tag">Kuliner</span>
+      <div class="umkm-name">Geprek Si Jawir</div>
+      <div class="umkm-desc">Geprek viral yang sangat enak dan ramai pengunjung</div>
+      <div class="umkm-contact">Tiktok: @gepreksijawir</div>
+    </div>
+  </div>
+</div>
+    <p style="margin-top:20px;font-size:.85rem;color:var(--stone);text-align:center;">
+    </p>
+  </div>
+</section>
+
+<!-- GALERI -->
+<section id="galeri">
+  <div class="section-inner fade-in">
+    <div class="section-label">Dokumentasi</div>
+    <h2 class="section-title">Galeri Desa</h2>
+    <div class="divider"></div>
+
+    <div class="gallery-filter">
+      <button class="gal-btn active" onclick="filterGallery('all',this)">Semua</button>
+    </div>
+
+    <div class="gallery-grid" id="gallery-grid">
+  <div class="gal-item" data-cat="UMKM">
+    <img src=",mkm.png" alt="Kegiatan UMKM" style="width:100%;height:100%;object-fit:cover;">
+    <div class="gal-overlay"><span>UMKM</span></div>
+  </div>
+  <div class="gal-item" data-cat="UMKM">
+    <img src="mkm.png" alt="Kegiatan UMKM" style="width:100%;height:100%;object-fit:cover;">
+    <div class="gal-overlay"><span>UMKM</span></div>
+  </div>
+  <div class="gal-item" data-cat="UMKM">
+    <img src="umk,.png" alt="UMKM" style="width:100%;height:100%;object-fit:cover;">
+    <div class="gal-overlay"><span>UMKM</span></div>
+  </div>
+  <div class="gal-item" data-cat="foto">
+    <img src="WhatsApp Image 2026-05-25 at 10.56.33.jpeg" alt="Foto 2" style="width:100%;height:100%;object-fit:cover;">
+    <div class="gal-overlay"><span>Suasana Desa</span></div>
+  </div>
+  <div class="gal-item" data-cat="kegiatan">
+    <img src="WhatsApp Image 2026-05-25 at 10.57.40.jpeg" alt="Jalan" style="width:100%;height:100%;object-fit:cover;">
+    <div class="gal-overlay"><span>Jalanan desa</span></div>
+  </div>
+</div>
+
+    <div class="gallery-add" style="margin-top:20px">
+      <span style="font-size:.85rem;color:var(--stone)">foto-foto di desa Karangtengah</span>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAK & PENGADUAN -->
+<section id="kontak">
+  <div class="section-inner fade-in">
+    <div class="section-label">Hubungi Kami</div>
+    <h2 class="section-title">Kontak &amp; Pengaduan</h2>
+    <div class="divider"></div>
+
+    <div class="kontak-grid">
+      <!-- Kolom Kiri: Info Kontak -->
+      <div>
+        <div class="contact-info-list">
+          <div class="contact-info-item">
+            <div class="ci-icon">📍</div>
+            <div class="ci-text">
+              <div class="ci-label">Alamat Kantor</div>
+              <div class="ci-value" id="kontak-alamat">Jl. Raya Karang Tengah No. 70, Karangtengah, Kec. Banjarnegara, Kab. Banjarnegara, Jawa Tengah 53416, Indonesia</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="ci-icon">📞</div>
+            <div class="ci-text">
+              <div class="ci-label">Telepon</div>
+              <div class="ci-value" id="kontak-telp">(0286) 594903</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="ci-icon">✉️</div>
+            <div class="ci-text">
+              <div class="ci-label">Email</div>
+              <div class="ci-value" id="kontak-email">kel_karangtengah@banjarnegarakab.go.id</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="ci-icon">🕐</div>
+            <div class="ci-text">
+              <div class="ci-label">Jam Pelayanan</div>
+              <div class="ci-value" id="kontak-jam">Senin-Kamis 07.30-16.00 Wib, Jumat 07.30-11.00</div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:32px;background:var(--cream);border-radius:10px;padding:16px 20px;border:1px solid var(--border);">
+          <p style="font-size:.85rem;color:var(--stone-dark);">
+            <strong style="color:var(--earth)">Catatan:</strong> Pengaduan akan ditindaklanjuti dalam 3×24 jam kerja. Harap lampirkan informasi yang lengkap dan akurat.
+          </p>
+        </div>
+      </div>
+
+      <!-- Kolom Kanan: Form -->
+      <div class="contact-form">
+        <div class="form-tabs">
+          <button class="form-tab active" onclick="switchFormTab('kontak-form',this)">Kontak Umum</button>
+          <button class="form-tab" onclick="switchFormTab('pengaduan-form',this)">Pengaduan</button>
+        </div>
+
+        <!-- Form Kontak -->
+        <div class="form-panel active" id="kontak-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nama Lengkap *</label>
+              <input type="text" id="nama-kontak" placeholder="isi nama anda">
+            </div>
+            <div class="form-group">
+              <label>No. HP / WA</label>
+              <input type="text" id="hp-kontak" placeholder="isi nomer anda">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="email-kontak" placeholder="isi email anda">
+          </div>
+          <div class="form-group">
+            <label>Subjek *</label>
+            <input type="text" id="subjek-kontak" placeholder="Perihal pesan Anda">
+          </div>
+          <div class="form-group">
+            <label>Pesan *</label>
+            <textarea id="pesan-kontak" placeholder="Tuliskan pesan Anda..."></textarea>
+          </div>
+          <button class="btn-submit" onclick="submitForm('kontak')">Kirim Pesan</button>
+          <div class="form-success" id="success-kontak">✅ Pesan berhasil dikirim! Kami akan menghubungi Anda segera.</div>
+        </div>
+
+        <!-- Form Pengaduan -->
+        <div class="form-panel" id="pengaduan-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nama Lengkap *</label>
+              <input type="text" id="nama-aduan" placeholder="Masukkan nama Anda">
+            </div>
+            <div class="form-group">
+              <label>NIK</label>
+              <input type="text" id="nik-aduan" placeholder="16 digit NIK">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>No. HP / WA *</label>
+            <input type="text" id="hp-aduan" placeholder="08xx-xxxx-xxxx">
+          </div>
+          <div class="form-group">
+            <label>Kategori Pengaduan *</label>
+            <select id="kat-aduan">
+              <option value="">— Pilih Kategori —</option>
+              <option>Infrastruktur &amp; Jalan</option>
+              <option>Administrasi Kependudukan</option>
+              <option>Pelayanan Publik</option>
+              <option>Keamanan &amp; Ketertiban</option>
+              <option>Sosial &amp; Kesejahteraan</option>
+              <option>Lingkungan Hidup</option>
+              <option>Lainnya</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Lokasi / RT/RW</label>
+            <input type="text" id="lokasi-aduan" placeholder="Contoh: RT 02/RW 03">
+          </div>
+          <div class="form-group">
+            <label>Uraian Pengaduan *</label>
+            <textarea id="pesan-aduan" placeholder="Jelaskan pengaduan Anda secara detail..."></textarea>
+          </div>
+          <button class="btn-submit" onclick="submitForm('pengaduan')">Kirim Pengaduan</button>
+          <div class="form-success" id="success-pengaduan">✅ Pengaduan berhasil dikirim! Nomor tiket: <strong id="tiket-no"></strong>. Akan diproses dalam 3×24 jam kerja.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo" style="display:flex;align-items:center;gap:10px;">
+          <img src="download-removebg-preview.png" alt="Logo Karangtengah" style="width:40px;height:40px;object-fit:contain;border-radius:50%;">
+          Desa <span id="footer-desa-name">Karangtengah</span>
+        </div>
+        <div class="footer-tagline">Kec. Banjarnegara · Kab. Banjarnegara · Prov. Jawa Tengah</div>
+      </div>
+      <div class="footer-col">
+        <h4>Menu</h4>
+        <ul>
+          <li><a href="#beranda">Beranda</a></li>
+          <li><a href="#profil">Profil Desa</a></li>
+          <li><a href="#struktur">Struktur Organisasi</a></li>
+          <li><a href="#statistik">Statistik Penduduk</a></li>
+          <li><a href="#umkm">UMKM</a></li>
+          <li><a href="#galeri">Galeri</a></li>
+          <li><a href="#kontak">Kontak &amp; Pengaduan</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Kontak</h4>
+        <ul>
+          <li><a href="#">📍 <span id="footer-alamat">Jl. Raya Karang Tengah No. 70, Karangtengah, Kec. Banjarnegara, Kab. Banjarnegara, Jawa Tengah 53416, Indonesia</span></a></li>
+          <li><a href="#">📞 <span id="footer-telp">(0286) 594903</span></a></li>
+          <li><a href="#">✉️ <span id="footer-email">kel_karangtengah@banjarnegarakab.go.id</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="tahun"></span> Pemerintah Desa <span id="footer-desa-name2">Karangtengah</span>. Hak cipta dilindungi.</p>
+      <p>Dibangun dengan ❤️ untuk pelayanan masyarakat</p>
+    </div>
+  </div>
+</footer>
+
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+const DATA = {
+  namaDesa:   "Karangtengah",
+  kecamatan:  "Banjarnegara",
+  kabupaten:  "Banjarnegara",
+  provinsi:   "Jawa Tengah",
+  kodePos:    "53416",
+  tagline:    "Kec. Banjarnegara · Kab. Banjarnegara",
+  totalPenduduk: "2,027",
+  totalKK:       "580",
+  rtRw:          "06/03",
+  luasWilayah:   "1,69km²",
+  tentang: "Kelurahan Karangtengah merupakan salah satu dari 9 kelurahan yang berada di Kecamatan Banjarnegara, Kabupaten Banjarnegara, Provinsi Jawa Tengah, dengan kode pos 53416. Secara geografis, Karangtengah terletak di pusat Kecamatan Banjarnegara yang menjadi titik strategis pemerintahan dan perekonomian Kabupaten Banjarnegara. Wilayah ini berada di kawasan beriklim tropis dengan suasana permukiman yang tertib dan harmonis. Letaknya yang berada di pusat kecamatan menjadikan Karangtengah mudah diakses dan terhubung dengan berbagai fasilitas publik seperti kantor pemerintahan, sekolah, fasilitas kesehatan, serta pusat perdagangan. Sebagai kelurahan di jantung Kabupaten Banjarnegara, Karangtengah memiliki peran penting sebagai pusat aktivitas sosial, ekonomi, dan budaya masyarakat setempat, dengan semangat gotong royong dan kekeluargaan yang kuat.",
+  sejarah: "Kelurahan Karangtengah memiliki sejarah yang erat kaitannya dengan perkembangan Kabupaten Banjarnegara. Nama Karangtengah berasal dari dua kata dalam bahasa Jawa, yaitu Karang yang berarti tempat atau lahan, dan Tengah yang berarti tengah atau pusat. Secara harfiah, Karangtengah bermakna lahan yang berada di tengah, yang menggambarkan posisi wilayah ini yang memang terletak di bagian tengah atau pusat dari Kecamatan Banjarnegara. Wilayah ini telah dihuni sejak zaman kolonial Belanda, seiring dengan berkembangnya Banjarnegara sebagai pusat pemerintahan. Setelah kemerdekaan Indonesia, Karangtengah berkembang menjadi salah satu kelurahan yang menjadi pusat permukiman dan aktivitas warga di jantung Kecamatan Banjarnegara. Statusnya sebagai kelurahan — bukan desa — mencerminkan bahwa wilayah ini merupakan bagian dari kawasan perkotaan yang lebih maju secara administratif.",
+  visi: "Mewujudkan Banjarnegara yang Maju dan Sejahtera",
+  misi: [
+    "Meningkatkan Infrastruktur dan Pelayanan Publik",
+    "Mendorong Pertumbuhan Ekonomi Lokal",
+    "Meningkatkan Kualitas dan Akses Pendidikan, Kesehatan, dan Kesejahteraan",
+    "Mewujudkan Pembangunan Berkelanjutan dan Ramah Lingkungan",
+    "Mewujudkan Pemerintahan yang Baik dan Transparan",
+  ],
+  org: {
+    kades:  "Karyoko",
+    sekdes: "Anton Prasetyo",
+    kaur1:  "Sukowati",
+    kaur2:  "Endang Umi Rohyati",
+    kasi1:  "Nur Hayati",
+  },
+  stat: {
+    totalJiwa:  2027,
+    lakiLaki:   1034,
+    perempuan:  993,
+    kk:         580,
+    usia: { a0_14: 446, a15_64: 1378, a65: 203 },
+    pend: { sd: 950, smp: 720, sarjana: 65 },
+    melekHuruf: 1521,
+    partisipasiSekolah: 368,
+    kerja: { tani: 895, wira: 110, pns: 43, swasta: 193, pelajar: 96, lain: 41 },
+    partisipasiKerja: 1315,
+    pengangguran: 63,
+  },
+  kontak: {
+    alamat: "Jl. Raya Karang Tengah No. 70, Karangtengah, Kec. Banjarnegara, Kab. Banjarnegara, Jawa Tengah 53416, Indonesia",
+    telp:   "(0286) 594903",
+    email:  "kel_karangtengah@banjarnegarakab.go.id",
+    jam:    "Senin–Kamis 07.30-16.00, Jumat 07.30-11.00",
+  }
+};
+
+function setTxt(id, val) { const el=document.getElementById(id); if(el) el.textContent=val; }
+function setHTML(id, val) { const el=document.getElementById(id); if(el) el.innerHTML=val; }
+
+function renderData() {
+  document.title = "Website Desa " + DATA.namaDesa;
+  document.querySelectorAll('#footer-desa-name,#footer-desa-name2').forEach(el=>el.textContent=DATA.namaDesa);
+  setTxt('stat-penduduk', DATA.totalPenduduk);
+  setTxt('stat-kk', DATA.totalKK);
+  setTxt('stat-luas', DATA.luasWilayah);
+  setTxt('profil-tentang-text', DATA.tentang);
+  setTxt('profil-sejarah-text', DATA.sejarah);
+  setTxt('profil-visi-text', DATA.visi);
+  setTxt('kecamatan', DATA.kecamatan);
+  setTxt('kabupaten', DATA.kabupaten);
+  setTxt('provinsi', DATA.provinsi);
+  setTxt('kodepos', DATA.kodePos);
+  setHTML('misi-list', DATA.misi.map(m=>`<li>${m}</li>`).join(''));
+  setTxt('org-kades', DATA.org.kades);
+  setTxt('org-sekkel', DATA.org.sekdes);
+  setTxt('org-kaur1', DATA.org.kaur1);
+  setTxt('org-kaur2', DATA.org.kaur2);
+  setTxt('org-kasi1', DATA.org.kasi1);
+  setTxt('org-kasi2', DATA.org.kasi2);
+  setTxt('org-kasi3', DATA.org.kasi3);
+
+  const s = DATA.stat;
+  const total = s.totalJiwa || 1;
+  setTxt('sum-total', s.totalJiwa.toLocaleString('id-ID'));
+  setTxt('sum-lk', s.lakiLaki.toLocaleString('id-ID'));
+  setTxt('sum-pr', s.perempuan.toLocaleString('id-ID'));
+  setTxt('sum-kk2', s.kk.toLocaleString('id-ID'));
+  setTxt('lk-count', s.lakiLaki.toLocaleString('id-ID') + ' jiwa');
+  setTxt('pr-count', s.perempuan.toLocaleString('id-ID') + ' jiwa');
+
+  const lkPct = Math.round(s.lakiLaki/total*100);
+  setTxt('gender-laki-pct', lkPct+'%');
+  setTxt('gender-perempuan-lbl', 'Perempuan: '+(100-lkPct)+'%');
+
+  function setBar(idPct, idBar, val, tot) {
+    const pct = tot ? Math.round(val/tot*100) : 0;
+    setTxt(idPct, pct+'%');
+    const el = document.getElementById(idBar);
+    if(el) setTimeout(()=>el.style.width=pct+'%', 300);
+  }
+
+  // ✅ PERBAIKAN: key disesuaikan dengan DATA.stat.usia
+  const u=s.usia, ut=Object.values(u).reduce((a,b)=>a+b,0)||1;
+  setBar('usia-0-14-pct','usia-0-14-bar', u.a0_14,  ut);
+  setBar('usia-15-24-pct','usia-15-24-bar', u.a15_64, ut);
+  setBar('usia-60-pct','usia-60-bar',   u.a65,   ut);
+
+  // ✅ PERBAIKAN: key disesuaikan dengan DATA.stat.pend
+  const p=s.pend, pt=Object.values(p).reduce((a,b)=>a+b,0)||1;
+  setBar('pend-sd-pct','pend-sd-bar',   p.sd,      pt);
+  setBar('pend-smp-pct','pend-smp-bar', p.smp,     pt);
+  setBar('pend-d3-pct','pend-d3-bar',   p.sarjana, pt);
+
+  setTxt('pend-melek', s.melekHuruf+'%');
+  setTxt('pend-angka-sekolah', 'Angka Partisipasi Sekolah: '+s.partisipasiSekolah+'%');
+
+  const k=s.kerja, kt=Object.values(k).reduce((a,b)=>a+b,0)||1;
+  setBar('kerja-tani-pct','kerja-tani-bar',     k.tani,    kt);
+  setBar('kerja-wira-pct','kerja-wira-bar',     k.wira,    kt);
+  setBar('kerja-pns-pct','kerja-pns-bar',       k.pns,     kt);
+  setBar('kerja-swasta-pct','kerja-swasta-bar', k.swasta,  kt);
+  setBar('kerja-pelajar-pct','kerja-pelajar-bar', k.pelajar, kt);
+  setBar('kerja-lain-pct','kerja-lain-bar',     k.lain,    kt);
+  setTxt('kerja-aktif', s.partisipasiKerja+'%');
+  setTxt('kerja-angka', 'Angka Pengangguran: '+s.pengangguran+'%');
+
+  setTxt('kontak-alamat', DATA.kontak.alamat);
+  setTxt('kontak-telp', DATA.kontak.telp);
+  setTxt('kontak-email', DATA.kontak.email);
+  setTxt('kontak-jam', DATA.kontak.jam);
+  setTxt('footer-alamat', DATA.kontak.alamat);
+  setTxt('footer-telp', DATA.kontak.telp);
+  setTxt('footer-email', DATA.kontak.email);
+  setTxt('tahun', new Date().getFullYear());
+}
+
+function switchTab(group, id, btn) {
+  document.querySelectorAll(`[id^="${group}-"]`).forEach(el=>{ el.classList.remove('active'); });
+  document.getElementById(`${group}-${id}`).classList.add('active');
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function switchStatTab(id, btn) {
+  document.querySelectorAll('.stat-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('stat-'+id).classList.add('active');
+  document.querySelectorAll('.stat-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function switchFormTab(id, btn) {
+  document.querySelectorAll('.form-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.form-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function filterGallery(cat, btn) {
+  document.querySelectorAll('.gal-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.gal-item').forEach(item=>{
+    item.style.display = (cat==='all' || item.dataset.cat===cat) ? 'flex' : 'none';
+  });
+}
+
+function submitForm(type) {
+  const fields = type === 'kontak'
+    ? ['nama-kontak','hp-kontak','subjek-kontak','pesan-kontak']
+    : ['nama-aduan','hp-aduan','kat-aduan','pesan-aduan'];
+  for(const id of fields) {
+    const el = document.getElementById(id);
+    if(!el || !el.value.trim()) { el && el.focus(); alert('Harap isi semua kolom yang wajib (*).'); return; }
+  }
+  if(type==='pengaduan') {
+    const tiket = 'ADU-'+Date.now().toString().slice(-6);
+    setTxt('tiket-no', tiket);
+  }
+  document.getElementById('success-'+type).style.display='block';
+  setTimeout(()=>document.getElementById('success-'+type).style.display='none', 6000);
+}
+
+function toggleMenu() {
+  const m = document.getElementById('mobileMenu');
+  m.style.display = m.style.display==='flex' ? 'none' : 'flex';
+}
+
+const sections = ['beranda','profil','struktur','statistik','umkm','galeri','kontak'];
+window.addEventListener('scroll', ()=>{
+  const y = window.scrollY + 80;
+  sections.forEach(id=>{
+    const el = document.getElementById(id);
+    if(!el) return;
+    if(y >= el.offsetTop && y < el.offsetTop+el.offsetHeight) {
+      document.querySelectorAll('.nav-links a').forEach(a=>{
+        a.classList.toggle('active', a.getAttribute('href')==='#'+id);
+      });
+    }
+  });
+  const btn = document.getElementById('scrollTop');
+  btn.classList.toggle('show', window.scrollY > 400);
+});
+
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));
+
+renderData();
+</script>
+</body>
+</html>
